@@ -36,7 +36,7 @@ import('@whiskeysockets/baileys')
       'CALL_VIDEO_PREFIX', 'CALL_AUDIO_PREFIX', 'isRealMessage', 'decryptPollVote', 'USyncQuery', 'USyncUser',
       'prepareWAMessageMedia', 'getChatId', 'jidNormalizedUser', 'isLidUser', 'getKeyAuthor',
       'decryptEventResponse', 'isWhatsAppMediaHost', 'getUrlFromDirectPath', 'isJidNewsletter',
-      'getHttpStream'];
+      'getHttpStream', 'generateWAMessageFromContent'];
     const missing = used.filter(name => m[name] === undefined);
     if (missing.length > 0 || typeof m.default !== 'function') throw new Error('missing exports: ' + missing.join(', '));
     console.log('PASS: Baileys loaded with every export the adapter uses');
