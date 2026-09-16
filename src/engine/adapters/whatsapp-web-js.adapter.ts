@@ -17,6 +17,7 @@ import {
   ParticipantOperationResult,
   LocationInput,
   PollInput,
+  ButtonsInput,
   ContactCard,
   MessageReaction,
   MessageReceipts,
@@ -790,6 +791,12 @@ export class WhatsAppWebJsAdapter implements IWhatsAppEngine {
 
   async sendPollMessage(chatId: string, poll: PollInput): Promise<MessageResult> {
     return this.messaging.sendPollMessage(chatPageId(chatId), poll);
+  }
+
+  // whatsapp-web.js drives the WhatsApp Web client, which has no author-side path for interactive
+  // messages at all — there is nothing to call. Refused rather than silently downgraded to text.
+  sendButtonsMessage(_chatId: string, _input: ButtonsInput): Promise<MessageResult> {
+    throw new EngineNotSupportedError('sendButtonsMessage');
   }
 
   async replyToMessage(chatId: string, quotedMsgId: string, text: string, mentions?: string[]): Promise<MessageResult> {
