@@ -998,7 +998,8 @@
       "sticker": "Sticker",
       "poll": "Poll",
       "forward": "Forward",
-      "bulk": "Bulk"
+      "bulk": "Bulk",
+      "buttons": "Buttons"
     },
     "messageContent": "Message Content",
     "messagePlaceholder": "Enter your message here...",
@@ -1083,7 +1084,16 @@
       "cancelling": "Cancelling..."
     },
     "uncertainLabel": "Outcome Uncertain",
-    "sendUncertain": "Outcome uncertain. Check the chat before resending."
+    "sendUncertain": "Outcome uncertain. Check the chat before resending.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped."
   },
   "numberChecker": {
     "subtitle": "Verify if phone numbers have active WhatsApp accounts silently without sending messages",

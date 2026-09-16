@@ -1023,7 +1023,8 @@
       "sticker": "ملصق",
       "poll": "استطلاع",
       "forward": "إعادة توجيه",
-      "bulk": "جماعي"
+      "bulk": "جماعي",
+      "buttons": "Buttons"
     },
     "messageContent": "محتوى الرسالة",
     "messagePlaceholder": "أدخل رسالتك هنا...",
@@ -1108,7 +1109,16 @@
       "cancelling": "جارٍ الإلغاء..."
     },
     "uncertainLabel": "النتيجة غير مؤكدة",
-    "sendUncertain": "النتيجة غير مؤكدة. تحقق من الدردشة قبل إعادة الإرسال."
+    "sendUncertain": "النتيجة غير مؤكدة. تحقق من الدردشة قبل إعادة الإرسال.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped."
   },
   "numberChecker": {
     "subtitle": "تحقق بصمت مما إذا كانت أرقام الهاتف مرتبطة بحسابات WhatsApp نشطة، دون إرسال أي رسالة",

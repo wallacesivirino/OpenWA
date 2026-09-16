@@ -1004,7 +1004,8 @@
       "sticker": "Sticker",
       "poll": "Sondage",
       "forward": "Transférer",
-      "bulk": "En masse"
+      "bulk": "En masse",
+      "buttons": "Boutons"
     },
     "messageContent": "Contenu du message",
     "messagePlaceholder": "Entrez votre message ici...",
@@ -1089,7 +1090,16 @@
       "cancelling": "Annulation..."
     },
     "uncertainLabel": "Résultat incertain",
-    "sendUncertain": "Résultat incertain. Vérifiez la discussion avant de renvoyer."
+    "sendUncertain": "Résultat incertain. Vérifiez la discussion avant de renvoyer.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped."
   },
   "numberChecker": {
     "subtitle": "Vérifiez discrètement si des numéros de téléphone ont un compte WhatsApp actif, sans envoyer de message",

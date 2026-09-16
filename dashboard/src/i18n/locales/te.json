@@ -998,7 +998,8 @@
       "sticker": "స్టిక్కర్",
       "poll": "పోల్",
       "forward": "ఫార్వార్డ్",
-      "bulk": "బల్క్"
+      "bulk": "బల్క్",
+      "buttons": "Buttons"
     },
     "messageContent": "సందేశం కంటెంట్",
     "messagePlaceholder": "మీ సందేశాన్ని ఇక్కడ ఎంటర్ చేయండి...",
@@ -1083,7 +1084,16 @@
       "cancelling": "రద్దు చేస్తోంది..."
     },
     "uncertainLabel": "ఫలితం అనిశ్చితం",
-    "sendUncertain": "ఫలితం అనిశ్చితంగా ఉంది. మళ్లీ పంపే ముందు చాట్‌ను తనిఖీ చేయండి."
+    "sendUncertain": "ఫలితం అనిశ్చితంగా ఉంది. మళ్లీ పంపే ముందు చాట్‌ను తనిఖీ చేయండి.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped."
   },
   "numberChecker": {
     "subtitle": "సందేశాలు పంపకుండా, ఎవరికీ తెలియకుండా ఫోన్ నంబర్లకు యాక్టివ్ WhatsApp ఖాతా ఉందో లేదో తనిఖీ చేయండి",

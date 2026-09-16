@@ -954,7 +954,8 @@
       "sticker": "Sticker",
       "poll": "Encuesta",
       "forward": "Reenviar",
-      "bulk": "Masivo"
+      "bulk": "Masivo",
+      "buttons": "Botones"
     },
     "messageContent": "Contenido del mensaje",
     "messagePlaceholder": "Escribe tu mensaje aquí...",
@@ -1039,7 +1040,16 @@
       "cancelling": "Cancelando..."
     },
     "uncertainLabel": "Resultado incierto",
-    "sendUncertain": "Resultado incierto. Revisa el chat antes de reenviar."
+    "sendUncertain": "Resultado incierto. Revisa el chat antes de reenviar.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped."
   },
   "templates": {
     "title": "Plantillas",

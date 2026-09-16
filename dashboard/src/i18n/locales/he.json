@@ -1011,7 +1011,8 @@
       "sticker": "מדבקה",
       "poll": "סקר",
       "forward": "העברה",
-      "bulk": "מרובה"
+      "bulk": "מרובה",
+      "buttons": "Buttons"
     },
     "messageContent": "תוכן ההודעה",
     "messagePlaceholder": "יש להזין כאן את ההודעה...",
@@ -1096,7 +1097,16 @@
       "cancelling": "מבטל..."
     },
     "uncertainLabel": "תוצאה לא ודאית",
-    "sendUncertain": "התוצאה אינה ודאית. בדוק את הצ׳אט לפני שליחה חוזרת."
+    "sendUncertain": "התוצאה אינה ודאית. בדוק את הצ׳אט לפני שליחה חוזרת.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped."
   },
   "numberChecker": {
     "subtitle": "בדיקה שקטה אם למספרי טלפון יש חשבונות WhatsApp פעילים, ללא שליחת הודעות",

@@ -998,7 +998,8 @@
       "sticker": "스티커",
       "poll": "투표",
       "forward": "전달",
-      "bulk": "대량"
+      "bulk": "대량",
+      "buttons": "Buttons"
     },
     "messageContent": "메시지 내용",
     "messagePlaceholder": "메시지를 입력하세요...",
@@ -1083,7 +1084,16 @@
       "cancelling": "취소 중..."
     },
     "uncertainLabel": "결과 불확실",
-    "sendUncertain": "전송 결과가 불확실합니다. 다시 보내기 전에 채팅을 확인하세요."
+    "sendUncertain": "전송 결과가 불확실합니다. 다시 보내기 전에 채팅을 확인하세요.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped."
   },
   "numberChecker": {
     "subtitle": "메시지를 보내지 않고 전화번호에 활성 WhatsApp 계정이 있는지 조용히 확인하세요",
