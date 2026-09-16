@@ -38,6 +38,8 @@ if (API_ORIGIN) warnIfInsecureHttpUrl(API_ORIGIN, 'VITE_API_URL');
  */
 export interface SessionConfig {
   autoRejectCalls: boolean;
+  /** Numbers that ring through even with auto-reject on. Digits only, as the gateway stores them. */
+  autoRejectCallsAllowlist: string[];
   maxReconnectAttempts: number | null;
   reconnectBaseDelay: number;
   linkPreview: boolean | null;

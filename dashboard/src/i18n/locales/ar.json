@@ -553,7 +553,10 @@
       "created": "تاريخ الإنشاء",
       "lastActive": "آخر نشاط",
       "autoRejectCalls": "الرفض التلقائي للمكالمات",
-      "autoRejectCallsHint": "تُرفض المكالمات الواردة فور رنينها، ويُرسَل حدث call.received قبل الرفض. يسري التغيير من المكالمة التالية دون إعادة تشغيل. متاح في محرك Baileys فقط، لأن whatsapp-web.js لا يستطيع رفض المكالمات."
+      "autoRejectCallsHint": "تُرفض المكالمات الواردة فور رنينها، ويُرسَل حدث call.received قبل الرفض. يسري التغيير من المكالمة التالية دون إعادة تشغيل. متاح في محرك Baileys فقط، لأن whatsapp-web.js لا يستطيع رفض المكالمات.",
+      "autoRejectAllowlist": "Exceptions (never reject these numbers)",
+      "autoRejectAllowlistPlaceholder": "5527999291186\n+55 11 98888-7777",
+      "autoRejectAllowlistHint": "One number per line, any format — only digits are compared. Leave empty to reject every call. A caller behind a privacy id (@lid) carries no number and is rejected even if listed."
     },
     "proxy": {
       "title": "إعدادات البروكسي",

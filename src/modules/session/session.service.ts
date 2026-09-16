@@ -68,6 +68,7 @@ import {
   resolveMaxConcurrentSessions,
   resolveReconnectConfig,
 } from './session-engine-lifecycle.service';
+import { normalizeAllowlist } from './call-allowlist';
 import { SessionOwnershipService, normalizeNodeUrl } from './session-ownership.service';
 import { type CredentialState, type CredentialStateRow } from './session-credential-state';
 import { sessionNotFound } from './session-id.pipe';
@@ -789,6 +790,9 @@ export class SessionService implements OnModuleDestroy, OnModuleInit, OnApplicat
       // Strict `=== true` mirrors maybeAutoRejectCall: a truthy string or 1 left in the opaque blob
       // must not read as opted in here when it would not opt in there.
       autoRejectCalls: config?.autoRejectCalls === true,
+      autoRejectCallsAllowlist: Array.isArray(config?.autoRejectCallsAllowlist)
+        ? normalizeAllowlist(config.autoRejectCallsAllowlist as string[])
+        : [],
       maxReconnectAttempts: Number.isFinite(maxAttempts) ? maxAttempts : null,
       reconnectBaseDelay: baseDelay,
       linkPreview: linkPreviewDefault(config),
@@ -839,6 +843,7 @@ export class SessionService implements OnModuleDestroy, OnModuleInit, OnApplicat
 
       for (const key of [
         'autoRejectCalls',
+        'autoRejectCallsAllowlist',
         'maxReconnectAttempts',
         'reconnectBaseDelay',
         'linkPreview',
@@ -848,6 +853,12 @@ export class SessionService implements OnModuleDestroy, OnModuleInit, OnApplicat
         if (value === undefined) continue;
         if (value === null) {
           delete config[key];
+        } else if (key === 'autoRejectCallsAllowlist') {
+          // Stored normalized so the reject path never re-parses formatting on a ringing call, and
+          // an empty result clears the key rather than persisting a useless [].
+          const list = normalizeAllowlist(value as string[]);
+          if (list.length > 0) config[key] = list;
+          else delete config[key];
         } else {
           config[key] = value;
         }
