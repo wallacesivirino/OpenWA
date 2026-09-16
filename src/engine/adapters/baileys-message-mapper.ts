@@ -721,6 +721,33 @@ export function extractBaileysButtonReply(
 }
 
 /**
+ * The id the sender defined for the interactive element the user picked, across the four reply
+ * shapes WhatsApp uses. Returns undefined for every non-interactive message. Fork field: unlike
+ * {@link extractBaileysButtonReply} it needs no content type and also accepts a quick-reply whose
+ * params carry only `id`. Malformed `paramsJson` yields undefined rather than throwing.
+ */
+export function extractBaileysSelectedId(content: BaileysButtonReplyContent): string | undefined {
+  const paramsJson = content.interactiveResponseMessage?.nativeFlowResponseMessage?.paramsJson;
+  if (paramsJson) {
+    try {
+      const parsed: unknown = JSON.parse(paramsJson);
+      if (parsed && typeof parsed === 'object') {
+        const id = (parsed as { id?: unknown }).id;
+        if (typeof id === 'string' && id.length > 0) return id;
+      }
+    } catch {
+      // fall through to the proto-native shapes below
+    }
+  }
+  return (
+    content.listResponseMessage?.singleSelectReply?.selectedRowId ??
+    content.buttonsResponseMessage?.selectedButtonId ??
+    content.templateButtonReplyMessage?.selectedId ??
+    undefined
+  );
+}
+
+/**
  * One hydrated template button as WhatsApp sends it. `index` is the proto field
  * (`proto.IHydratedTemplateButton.index`); URL/call CTAs are parsed so they can be dropped, not
  * published as clickable ids.
@@ -1435,6 +1462,8 @@ export interface BaileysIncomingFields {
   /** Forwarded flag and count from `contextInfo`; surfaced as `isForwarded` / `forwardingScore`. */
   isForwarded?: boolean;
   forwardingScore?: number;
+  /** Id of the interactive element the user picked; see {@link extractBaileysSelectedId}. */
+  selectedId?: string;
   /** Click-to-WhatsApp ad attribution; see {@link extractBaileysAdReferral}. */
   adReferral?: AdReferral;
   /** Styling of an extended-text (status) message: proto `backgroundArgb` (fixed32 ARGB). */
@@ -1671,6 +1700,12 @@ export function buildIncomingMessageFromBaileys(
     if (typeof fields.forwardingScore === 'number' && fields.forwardingScore > 0) {
       incoming.forwardingScore = fields.forwardingScore;
     }
+  }
+
+  // Id of the interactive element the user picked. `body` has the label they saw; this is the
+  // stable handle, so a bot can branch on it without breaking when the wording changes.
+  if (fields.selectedId) {
+    incoming.selectedId = fields.selectedId;
   }
 
   return incoming;
