@@ -970,7 +970,8 @@
       "sticker": "Figurinha",
       "poll": "Enquete",
       "forward": "Encaminhar",
-      "bulk": "Em massa"
+      "bulk": "Em massa",
+      "buttons": "Botões"
     },
     "messageContent": "Conteúdo da mensagem",
     "messagePlaceholder": "Digite sua mensagem aqui...",
@@ -1056,7 +1057,16 @@
       "progressUnavailable": "O acompanhamento de progresso em tempo real requer a permissão messages:read."
     },
     "uncertainLabel": "Resultado incerto",
-    "sendUncertain": "Resultado incerto. Verifique a conversa antes de reenviar."
+    "sendUncertain": "Resultado incerto. Verifique a conversa antes de reenviar.",
+    "buttonsText": "Texto da mensagem",
+    "buttonsTextPlaceholder": "Wallace tudo bem ?",
+    "buttonsFooter": "Rodapé (opcional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Botões",
+    "buttonLabelPlaceholder": "Rótulo {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Adicionar botão",
+    "buttonsHint": "Até 3 botões. O \"id\" volta no webhook quando a pessoa toca."
   },
   "templates": {
     "title": "Modelos",
