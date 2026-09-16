@@ -617,6 +617,14 @@ export interface SendPollPayload {
   allowMultipleAnswers?: boolean;
 }
 
+export interface SendButtonsPayload {
+  chatId: string;
+  text: string;
+  buttons: { id: string; text: string }[];
+  title?: string;
+  footer?: string;
+}
+
 export interface ForwardMessagePayload {
   fromChatId: string;
   toChatId: string;
@@ -1708,6 +1716,12 @@ export const messageApi = {
     }),
   sendPoll: (sessionId: string, data: SendPollPayload, idempotencyKey?: string) =>
     request<MessageResponse>(`/sessions/${enc(sessionId)}/messages/send-poll`, {
+      method: 'POST',
+      headers: idempotencyHeaders(idempotencyKey),
+      body: JSON.stringify(data),
+    }),
+  sendButtons: (sessionId: string, data: SendButtonsPayload, idempotencyKey?: string) =>
+    request<MessageResponse>(`/sessions/${enc(sessionId)}/messages/send-buttons`, {
       method: 'POST',
       headers: idempotencyHeaders(idempotencyKey),
       body: JSON.stringify(data),
