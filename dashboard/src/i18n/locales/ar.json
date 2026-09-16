@@ -1086,7 +1086,8 @@
       "sticker": "ملصق",
       "poll": "استطلاع",
       "forward": "إعادة توجيه",
-      "bulk": "إرسال جماعي"
+      "bulk": "إرسال جماعي",
+      "buttons": "Buttons"
     },
     "messageContent": "محتوى الرسالة",
     "messagePlaceholder": "أدخل رسالتك هنا...",
@@ -1188,7 +1189,16 @@
       "copyFailedRecipients": "نسخ المستلمين الذين فشل الإرسال إليهم"
     },
     "uncertainLabel": "النتيجة غير مؤكدة",
-    "sendUncertain": "لا يُعرف إن كانت الرسالة أُرسلت. راجع المحادثة قبل إعادة الإرسال."
+    "sendUncertain": "لا يُعرف إن كانت الرسالة أُرسلت. راجع المحادثة قبل إعادة الإرسال.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped."
   },
   "numberChecker": {
     "subtitle": "تحقّق إن كانت الأرقام لها حسابات واتساب نشطة، بدون إرسال أي رسالة لأصحابها",
