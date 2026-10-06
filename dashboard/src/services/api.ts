@@ -40,6 +40,8 @@ export interface SessionConfig {
   autoRejectCalls: boolean;
   /** Numbers that ring through even with auto-reject on. Digits only, as the gateway stores them. */
   autoRejectCallsAllowlist: string[];
+  /** Text sent to a caller right after an auto-rejected call; null when disabled. */
+  autoRejectCallsMessage: string | null;
   maxReconnectAttempts: number | null;
   reconnectBaseDelay: number;
   linkPreview: boolean | null;
