@@ -4,6 +4,7 @@ import { UpdateSessionConfigDto } from './session-config.dto';
 
 const RECOGNISED_KEYS = [
   'autoRejectCalls',
+  'markOnlineOnConnect',
   'maxReconnectAttempts',
   'reconnectBaseDelay',
   'linkPreview',
