@@ -133,6 +133,8 @@ describe('role of every message and session route', () => {
     sendSticker: ApiKeyRole.OPERATOR,
     sendAlbum: ApiKeyRole.OPERATOR,
     sendPoll: ApiKeyRole.OPERATOR,
+    sendButtons: ApiKeyRole.OPERATOR,
+    sendList: ApiKeyRole.OPERATOR,
     reply: ApiKeyRole.OPERATOR,
     clickButton: ApiKeyRole.OPERATOR,
     forward: ApiKeyRole.OPERATOR,
