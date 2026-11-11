@@ -454,6 +454,16 @@ export class ForwardMessageDto {
   messageId!: string;
 }
 
+export class ResetBusinessMarkerDto {
+  @ApiProperty({ maxLength: CHAT_ID_MAX_LENGTH })
+  @ToStrictString()
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(CHAT_ID_MAX_LENGTH)
+  @Matches(CHAT_JID_PATTERN, { message: CHAT_JID_MESSAGE })
+  chatId!: string;
+}
+
 export class ReactMessageDto {
   @ApiProperty({ example: '628123456789@c.us', maxLength: CHAT_ID_MAX_LENGTH })
   @ToStrictString()
