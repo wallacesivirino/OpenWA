@@ -535,6 +535,7 @@ export class MessageController {
   }
 
   @ChatScoped('fenced')
+  @Capability(ApiKeyCapability.MESSAGES_SEND)
   @Post('send-buttons')
   @IdempotentSend()
   @RequireRole(ApiKeyRole.OPERATOR)
@@ -551,6 +552,7 @@ export class MessageController {
   }
 
   @ChatScoped('fenced')
+  @Capability(ApiKeyCapability.MESSAGES_SEND)
   @Post('send-list')
   @IdempotentSend()
   @RequireRole(ApiKeyRole.OPERATOR)
@@ -645,6 +647,7 @@ export class MessageController {
   }
 
   @ChatScoped('fenced')
+  @Capability(ApiKeyCapability.MESSAGES_SEND)
   @Post('reset-business-marker')
   @HttpCode(HttpStatus.OK)
   @RequireRole(ApiKeyRole.OPERATOR)
