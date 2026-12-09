@@ -1078,13 +1078,16 @@ export class MessageSendService {
     dto: {
       chatId: string;
       text: string;
-      buttons: { id: string; text: string }[];
+      buttons: { id: string; text: string; copyCode?: string; url?: string }[];
       title?: string;
       footer?: string;
       quotedMessageId?: string;
       resetMarker?: string;
     },
   ): Promise<MessageResponseDto> {
+    if (ctaButtonsAsText() && dto.buttons.some(b => b.copyCode || b.url)) {
+      return this.sendCtaButtonsAsText(sessionId, dto);
+    }
     // Stored as the body text: that is what a client that cannot render the buttons shows, and it
     // keeps the history readable the same way the poll path stores its question.
     const { message, finalDto, engine } = await this.applySendingGate(sessionId, 'buttons', dto, finalDto => ({
@@ -1108,6 +1111,37 @@ export class MessageSendService {
       return this.failSend(sessionId, 'buttons', message, finalDto, error);
     }
     return this.persistSentState(message, result);
+  }
+
+  /**
+   * Copy/link buttons as plain messages: the body (with the footer and any link under it), then each
+   * copy code on its own so the recipient can long-press it. WhatsApp's phone apps stopped showing
+   * cta_copy / cta_url messages in Dec 2026 (WhatsApp Web still does) while the send still acks, so
+   * a caller could not tell the message never appeared. On while CTA_BUTTONS_AS_TEXT=true.
+   */
+  private async sendCtaButtonsAsText(
+    sessionId: string,
+    dto: {
+      chatId: string;
+      text: string;
+      buttons: { text: string; copyCode?: string; url?: string }[];
+      footer?: string;
+      quotedMessageId?: string;
+    },
+  ): Promise<MessageResponseDto> {
+    const links = dto.buttons.filter(b => b.url).map(b => `${b.text}: ${b.url}`);
+    const body = [dto.text, dto.footer ? `_${dto.footer}_` : '', ...links].filter(Boolean).join('\n\n');
+    const sent = await this.sendText(sessionId, {
+      chatId: dto.chatId,
+      text: body,
+      quotedMessageId: dto.quotedMessageId,
+    });
+    for (const b of dto.buttons) {
+      if (!b.copyCode) continue;
+      await new Promise(resolve => setTimeout(resolve, 800));
+      await this.sendText(sessionId, { chatId: dto.chatId, text: b.copyCode });
+    }
+    return sent;
   }
 
   async sendList(
@@ -1961,4 +1995,9 @@ export class MessageSendService {
     }
     return metadata;
   }
+}
+
+/** Send copy/link buttons as plain text messages instead (see sendCtaButtonsAsText). */
+function ctaButtonsAsText(): boolean {
+  return process.env.CTA_BUTTONS_AS_TEXT === 'true';
 }
