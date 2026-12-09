@@ -236,6 +236,19 @@ export class SendButtonsDto {
   @IsNotEmpty()
   @MaxLength(60)
   resetMarker?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'Image (http/https URL) shown above the body. Copy and link buttons always go with an image header, ' +
+      "since WhatsApp's phone apps hide them otherwise; without this a card with the button label is used. Baileys only.",
+    maxLength: 2048,
+  })
+  @IsOptional()
+  @ToStrictString()
+  @IsString()
+  @MaxLength(2048)
+  @IsUrl({ require_protocol: true, protocols: ['https', 'http'] })
+  headerImage?: string;
 }
 
 export class SendListRowDto {
