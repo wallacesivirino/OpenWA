@@ -1139,7 +1139,7 @@ export class BaileysMessaging {
   async resetBusinessMarker(chatId: string, text = '\u{1F609}'): Promise<MessageResult> {
     this.host.ensureReady();
     const b = await this.host.loadLib();
-    const jid = await this.toDeliverableJid(chatId);
+    const jid = await this.interactiveJid(chatId);
     const reset = b.generateWAMessageFromContent(
       jid,
       { conversation: text } as Parameters<typeof b.generateWAMessageFromContent>[1],
@@ -1155,7 +1155,7 @@ export class BaileysMessaging {
   async sendButtonsMessage(chatId: string, input: ButtonsInput): Promise<MessageResult> {
     this.host.ensureReady();
     const b = await this.host.loadLib();
-    const jid = await this.toDeliverableJid(chatId);
+    const jid = await this.interactiveJid(chatId);
 
     const interactiveMessage = {
       body: { text: input.text },
@@ -1220,7 +1220,7 @@ export class BaileysMessaging {
   async sendListMessage(chatId: string, input: ListInput): Promise<MessageResult> {
     this.host.ensureReady();
     const b = await this.host.loadLib();
-    const jid = await this.toDeliverableJid(chatId);
+    const jid = await this.interactiveJid(chatId);
 
     const listMessage = {
       description: input.text,
@@ -1494,6 +1494,21 @@ export class BaileysMessaging {
    * same send addressed to the LID delivers (verified live). Unmapped phone ids still need the
    * canonical Baileys domain; the library does not rewrite a neutral @c.us destination.
    */
+  /**
+   * Destination for the fork's hand-relayed interactive messages (buttons, list, marker reset): the
+   * contact's PHONE jid, never its LID. These skip `sendMessage` and go out through `relayMessage`
+   * with a `biz` node, and WhatsApp silently drops that stanza when it is addressed to a LID: the
+   * send acks and the sender's own devices show it, but the recipient never receives it (seen on
+   * 09/12/2026 once the session had learned LIDs for its contacts). Addressed to the phone jid, as
+   * before the LID mapping existed, it is delivered and renders. A chat given as a LID or a group
+   * keeps the regular resolution.
+   */
+  private async interactiveJid(chatId: string): Promise<string> {
+    const { kind } = parseWaId(chatId);
+    if (kind === 'user') return this.host.toEngineJid(chatId);
+    return this.toDeliverableJid(chatId);
+  }
+
   private async toDeliverableJid(chatId: string, expected?: WASocket): Promise<string> {
     const sock = this.sock(expected);
     const { kind, userPart: user } = parseWaId(chatId);
