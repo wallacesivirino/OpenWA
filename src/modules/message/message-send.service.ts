@@ -1083,6 +1083,7 @@ export class MessageSendService {
       footer?: string;
       quotedMessageId?: string;
       resetMarker?: string;
+      headerImage?: string;
     },
   ): Promise<MessageResponseDto> {
     if (ctaButtonsAsText() && dto.buttons.some(b => b.copyCode || b.url)) {
@@ -1106,6 +1107,7 @@ export class MessageSendService {
         footer: finalDto.footer,
         quotedMessageId: finalDto.quotedMessageId,
         resetMarker: finalDto.resetMarker,
+        headerImage: finalDto.headerImage,
       });
     } catch (error) {
       return this.failSend(sessionId, 'buttons', message, finalDto, error);
