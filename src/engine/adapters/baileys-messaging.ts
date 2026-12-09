@@ -1,4 +1,5 @@
 import { randomBytes } from 'crypto';
+import { readFileSync } from 'fs';
 import { queryLidPhone } from './baileys-identity-query';
 import { isDatabaseUnavailable } from '../../common/utils/recovery-queue';
 import type { StoredChange } from './baileys-events';
@@ -1213,10 +1214,34 @@ export class BaileysMessaging {
     const source = input.headerImage
       ? (await loadRemoteMediaBuffer(input.headerImage, this.host.sessionProxyUrl(), { maxBytes: 5 * 1024 * 1024 }))
           .data
-      : await buttonsHeaderCard(sharp, input.title || input.buttons[0]?.text || '');
+      : (defaultButtonsHeaderImage() ?? (await buttonsHeaderCard(sharp, input.title || input.buttons[0]?.text || '')));
     let image: Buffer;
     try {
-      image = await sharp(source).resize(800, 418, { fit: 'cover' }).jpeg({ quality: 82 }).toBuffer();
+      // Fitted whole, not cropped (a logo is usually wider than the 1.91:1 header), with the bands filled
+      // in the image's own corner colour so they read as its background.
+      // A 2px inset drops the thin edge a screenshot or a crop often leaves around a logo.
+      const { width = 0, height = 0 } = await sharp(source).metadata();
+      const inset = width > 40 && height > 40 ? 2 : 0;
+      const body = inset
+        ? await sharp(source)
+            .extract({ left: inset, top: inset, width: width - 2 * inset, height: height - 2 * inset })
+            .toBuffer()
+        : source;
+      const [r = 255, g = 255, b = 255] = await sharp(body)
+        .extract({
+          left: Math.min(3, width - 2 * inset - 1),
+          top: Math.min(3, height - 2 * inset - 1),
+          width: 1,
+          height: 1,
+        })
+        .removeAlpha()
+        .raw()
+        .toBuffer();
+      image = await sharp(body)
+        .resize(800, 418, { fit: 'contain', background: { r, g, b } })
+        .flatten({ background: { r, g, b } })
+        .jpeg({ quality: 85 })
+        .toBuffer();
     } catch (error) {
       throw markNothingSent(
         new BadRequestException(
@@ -2197,4 +2222,19 @@ async function buttonsHeaderCard(sharp: Awaited<ReturnType<typeof loadSharp>>, l
     .composite([{ input: text, gravity: 'centre' }])
     .png()
     .toBuffer();
+}
+
+/**
+ * The operator's default header for copy/link buttons: the file named by BUTTONS_HEADER_IMAGE (e.g. a
+ * Pix logo in the data volume), read on each send so it can be swapped without a restart. Undefined when
+ * unset or unreadable, and the generated card is used instead.
+ */
+function defaultButtonsHeaderImage(): Buffer | undefined {
+  const file = process.env.BUTTONS_HEADER_IMAGE;
+  if (!file) return undefined;
+  try {
+    return readFileSync(file);
+  } catch {
+    return undefined;
+  }
 }
