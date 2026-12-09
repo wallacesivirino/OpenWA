@@ -503,6 +503,12 @@ export interface ButtonsInput extends Quotable {
    * clearing the business marker (the (i) icon) the buttons leave on the recipient's chat.
    */
   resetMarker?: string;
+  /**
+   * Image shown above the body (http/https URL). Copy and link buttons always carry an image header:
+   * WhatsApp's phone apps stopped showing them without media in December 2026, so when this is absent
+   * a plain card with the first button's label is generated.
+   */
+  headerImage?: string;
 }
 
 /**

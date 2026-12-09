@@ -1152,6 +1152,48 @@ export class BaileysMessaging {
     return { id: reset.key.id ?? '', timestamp: this.host.toUnixSeconds(reset.messageTimestamp) };
   }
 
+  /**
+   * The uploaded image for a buttons header: the caller's `headerImage`, or a plain card with the
+   * title (or the first button's label). Cropped to WhatsApp's 1.91:1 header and re-encoded as JPEG.
+   * Runs before anything is sent, so a failure leaves nothing out and frees an Idempotency-Key.
+   */
+  private async buttonsHeaderImage(input: ButtonsInput): Promise<BaileysLib.proto.Message.IImageMessage> {
+    const sharp = await loadSharp();
+    const source = input.headerImage
+      ? (await loadRemoteMediaBuffer(input.headerImage, this.host.sessionProxyUrl(), { maxBytes: 5 * 1024 * 1024 }))
+          .data
+      : await buttonsHeaderCard(sharp, input.title || input.buttons[0]?.text || '');
+    let image: Buffer;
+    try {
+      image = await sharp(source).resize(800, 418, { fit: 'cover' }).jpeg({ quality: 82 }).toBuffer();
+    } catch (error) {
+      throw markNothingSent(
+        new BadRequestException(
+          `headerImage is not a readable image (${error instanceof Error ? error.message : String(error)})`,
+        ),
+      );
+    }
+    const lib = await this.host.loadLib();
+    const sock = this.sock();
+    try {
+      const { imageMessage } = await lib.prepareWAMessageMedia(
+        { image },
+        { upload: sock.waUploadToServer, mediaUploadTimeoutMs: this.uploadTimeoutMs() },
+      );
+      this.sock(sock);
+      if (!imageMessage) throw new Error('no image message');
+      return imageMessage;
+    } catch (error) {
+      this.sock(sock);
+      if (error instanceof EngineNotReadyError) throw markNothingSent(error);
+      throw markNothingSent(
+        new EngineNotSentError(
+          `Could not upload the buttons header image: ${error instanceof Error ? error.message : String(error)}`,
+        ),
+      );
+    }
+  }
+
   async sendButtonsMessage(chatId: string, input: ButtonsInput): Promise<MessageResult> {
     this.host.ensureReady();
     const b = await this.host.loadLib();
@@ -1169,18 +1211,36 @@ export class BaileysMessaging {
                 buttonParamsJson: JSON.stringify({ display_text: btn.text, url: btn.url, merchant_url: btn.url }),
               }
             : btn.copyCode
-            ? {
-                name: 'cta_copy',
-                buttonParamsJson: JSON.stringify({ display_text: btn.text, id: btn.id, copy_code: btn.copyCode }),
-              }
-            : { name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: btn.text, id: btn.id }) },
+              ? {
+                  name: 'cta_copy',
+                  buttonParamsJson: JSON.stringify({ display_text: btn.text, id: btn.id, copy_code: btn.copyCode }),
+                }
+              : { name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: btn.text, id: btn.id }) },
         ),
       },
     };
 
+    // Copy and link buttons need media in the header: since December 2026 WhatsApp's phone apps drop
+    // a cta_copy / cta_url message without it (WhatsApp Web still shows it, and the send still acks).
+    // Quick replies render without one and keep their plain header.
+    const cta = input.buttons.some(btn => btn.copyCode || btn.url);
+    const content =
+      cta || input.headerImage
+        ? {
+            interactiveMessage: {
+              ...interactiveMessage,
+              header: {
+                ...(input.title ? { title: input.title } : {}),
+                hasMediaAttachment: true,
+                imageMessage: await this.buttonsHeaderImage(input),
+              },
+              nativeFlowMessage: { ...interactiveMessage.nativeFlowMessage, messageVersion: 1 },
+            },
+          }
+        : { interactiveMessage };
     const generated = b.generateWAMessageFromContent(
       jid,
-      { interactiveMessage } as Parameters<typeof b.generateWAMessageFromContent>[1],
+      content as Parameters<typeof b.generateWAMessageFromContent>[1],
       { userJid: this.host.normalizedSelfJid(), ...((await this.quoteOption(input.quotedMessageId)) ?? {}) },
     );
 
@@ -2058,4 +2118,30 @@ export class BaileysMessaging {
       socket,
     );
   }
+}
+
+/**
+ * A plain 800x418 card for a buttons header: green with the label in white. Drawn with libvips' text
+ * renderer (Pango), not SVG, which stays blocked process-wide (see blockSvgDecoding).
+ */
+async function buttonsHeaderCard(sharp: Awaited<ReturnType<typeof loadSharp>>, label: string): Promise<Buffer> {
+  const safe = label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 60);
+  const base = sharp({ create: { width: 800, height: 418, channels: 3, background: { r: 18, g: 140, b: 104 } } });
+  if (!safe.trim()) return base.png().toBuffer();
+  const text = await sharp({
+    text: {
+      text: `<span foreground="white" font_weight="bold">${safe}</span>`,
+      font: 'Liberation Sans',
+      width: 700,
+      dpi: 320,
+      align: 'centre',
+      rgba: true,
+    },
+  })
+    .png()
+    .toBuffer();
+  return base
+    .composite([{ input: text, gravity: 'centre' }])
+    .png()
+    .toBuffer();
 }
