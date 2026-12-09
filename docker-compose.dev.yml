@@ -105,6 +105,7 @@ services:
       # otherwise reach the container at all.
       - WEBHOOK_CONTACT_DETAILS=${WEBHOOK_CONTACT_DETAILS:-}
       - BAILEYS_MARK_ONLINE_ON_CONNECT=${BAILEYS_MARK_ONLINE_ON_CONNECT:-}
+      - CTA_BUTTONS_AS_TEXT=${CTA_BUTTONS_AS_TEXT:-}
       - BAILEYS_SYNC_FULL_HISTORY=${BAILEYS_SYNC_FULL_HISTORY:-}
       - BAILEYS_WA_VERSION=${BAILEYS_WA_VERSION:-}
       - ALLOW_UNSIGNED_INGRESS=${ALLOW_UNSIGNED_INGRESS:-}
@@ -131,6 +132,7 @@ services:
       # Same forward as docker-compose.yml: without it the default (true) silences push
       # notifications on the paired phone for as long as the gateway is connected (#871).
       - BAILEYS_MARK_ONLINE_ON_CONNECT=${BAILEYS_MARK_ONLINE_ON_CONNECT:-}
+      - CTA_BUTTONS_AS_TEXT=${CTA_BUTTONS_AS_TEXT:-}
       # Opt-in feature flags. Forwarded explicitly for the same reason as docker-compose.yml: this
       # file has no env_file, so a variable absent from this list never reaches the container and
       # the feature it gates stays off however the operator's .env is written.
