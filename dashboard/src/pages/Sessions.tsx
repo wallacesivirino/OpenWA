@@ -607,21 +607,6 @@ export function Sessions() {
   }, [selectedSessionId]);
 
   const savingConfigIdsRef = useRef<Set<string>>(new Set());
-  // Fork: the allowlist, the caller message and the notifications switch save through this, so they
-  // share the per-session lock the auto-reject toggle uses upstream.
-  const savingConfig = selectedSessionId ? savingConfigIds.has(selectedSessionId) : false;
-  const setSavingConfig = (on: boolean) => {
-    const id = selectedSessionId;
-    if (!id) return;
-    if (on) savingConfigIdsRef.current.add(id);
-    else savingConfigIdsRef.current.delete(id);
-    setSavingConfigIds(current => {
-      const next = new Set(current);
-      if (on) next.add(id);
-      else next.delete(id);
-      return next;
-    });
-  };
 
   // Editor em texto livre (um número por linha): a lista só é enviada ao salvar, não a cada tecla.
   const [allowlistDraft, setAllowlistDraft] = useState<string | null>(null);
