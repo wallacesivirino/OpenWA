@@ -555,7 +555,13 @@
       "autoRejectCalls": "कॉल स्वतः अस्वीकार करें",
       "phoneNotifications": "Phone notifications",
       "phoneNotificationsHint": "Keep this on and the session connects without announcing itself online, so the phone paired with this number keeps getting message notifications. Turned off, the session appears online and WhatsApp mutes the phone while it is connected. Applies right away, no restart needed.",
-      "autoRejectCallsHint": "इनकमिंग कॉल रिंग होते ही अस्वीकार कर दिए जाते हैं। call.received वेबहुक अभी भी पहले फायर होता है। अगले कॉल पर लागू होता है, पुनः आरंभ की आवश्यकता नहीं है। केवल Baileys इंजन: whatsapp-web.js कॉल अस्वीकार नहीं कर सकता।"
+      "autoRejectCallsHint": "इनकमिंग कॉल रिंग होते ही अस्वीकार कर दिए जाते हैं। call.received वेबहुक अभी भी पहले फायर होता है। अगले कॉल पर लागू होता है, पुनः आरंभ की आवश्यकता नहीं है। केवल Baileys इंजन: whatsapp-web.js कॉल अस्वीकार नहीं कर सकता।",
+      "autoRejectAllowlist": "Exceptions (never reject these numbers)",
+      "autoRejectAllowlistPlaceholder": "5527999291186\n+55 11 98888-7777",
+      "autoRejectAllowlistHint": "One number per line, any format — only digits are compared. Leave empty to reject every call. A caller behind a privacy id (@lid) is checked with WhatsApp and is rejected if it does not confirm the number.",
+      "autoRejectMessage": "Message to callers whose call was rejected",
+      "autoRejectMessagePlaceholder": "This number does not take WhatsApp calls. Please call the regular line.",
+      "autoRejectMessageHint": "Sent right after the rejection, at most once every 10 minutes to the same caller. Leave empty to send nothing."
     },
     "proxy": {
       "title": "प्रॉक्सी कॉन्फ़िगरेशन",
@@ -1063,7 +1069,9 @@
       "sticker": "स्टिकर",
       "poll": "पोल (Poll)",
       "forward": "फ़ॉरवर्ड",
-      "bulk": "थोक (Bulk)"
+      "bulk": "थोक (Bulk)",
+      "buttons": "Buttons",
+      "list": "Menu"
     },
     "messageContent": "संदेश की सामग्री",
     "messagePlaceholder": "अपना संदेश यहाँ दर्ज करें...",
@@ -1161,7 +1169,30 @@
       "copyFailedRecipients": "विफल प्राप्तकर्ताओं को कॉपी करें"
     },
     "uncertainLabel": "परिणाम अनिश्चित",
-    "sendUncertain": "परिणाम अनिश्चित है। दोबारा भेजने से पहले चैट जांच लें।"
+    "sendUncertain": "परिणाम अनिश्चित है। दोबारा भेजने से पहले चैट जांच लें।",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped.",
+    "listTitle": "Title (optional)",
+    "listTitlePlaceholder": "Support",
+    "listText": "Message text",
+    "listTextPlaceholder": "Pick an option below",
+    "listButtonText": "Button label",
+    "listButtonPlaceholder": "View options",
+    "listSections": "Sections and items",
+    "sectionTitlePlaceholder": "Section {{index}}",
+    "rowTitlePlaceholder": "Item title",
+    "rowDescriptionPlaceholder": "Description (optional)",
+    "addRow": "Add item",
+    "addSection": "Add section",
+    "removeSection": "Remove section",
+    "listHint": "Up to 10 sections, 10 items each. The \"id\" comes back in the webhook when picked."
   },
   "numberChecker": {
     "subtitle": "बिना कोई संदेश भेजे, चुपचाप जाँचें कि फ़ोन नंबरों पर सक्रिय WhatsApp खाता है या नहीं",

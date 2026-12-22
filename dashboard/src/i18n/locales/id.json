@@ -555,7 +555,13 @@
       "autoRejectCalls": "Tolak panggilan otomatis",
       "phoneNotifications": "Phone notifications",
       "phoneNotificationsHint": "Keep this on and the session connects without announcing itself online, so the phone paired with this number keeps getting message notifications. Turned off, the session appears online and WhatsApp mutes the phone while it is connected. Applies right away, no restart needed.",
-      "autoRejectCallsHint": "Panggilan masuk langsung ditolak saat berdering. Webhook call.received tetap terpicu terlebih dahulu. Berlaku untuk panggilan berikutnya, tanpa perlu restart. Hanya engine Baileys: whatsapp-web.js tidak dapat menolak panggilan."
+      "autoRejectCallsHint": "Panggilan masuk langsung ditolak saat berdering. Webhook call.received tetap terpicu terlebih dahulu. Berlaku untuk panggilan berikutnya, tanpa perlu restart. Hanya engine Baileys: whatsapp-web.js tidak dapat menolak panggilan.",
+      "autoRejectAllowlist": "Exceptions (never reject these numbers)",
+      "autoRejectAllowlistPlaceholder": "5527999291186\n+55 11 98888-7777",
+      "autoRejectAllowlistHint": "One number per line, any format — only digits are compared. Leave empty to reject every call. A caller behind a privacy id (@lid) is checked with WhatsApp and is rejected if it does not confirm the number.",
+      "autoRejectMessage": "Message to callers whose call was rejected",
+      "autoRejectMessagePlaceholder": "This number does not take WhatsApp calls. Please call the regular line.",
+      "autoRejectMessageHint": "Sent right after the rejection, at most once every 10 minutes to the same caller. Leave empty to send nothing."
     },
     "proxy": {
       "title": "Konfigurasi Proxy",
@@ -1063,7 +1069,9 @@
       "sticker": "Stiker",
       "poll": "Jajak pendapat",
       "forward": "Teruskan",
-      "bulk": "Massal"
+      "bulk": "Massal",
+      "buttons": "Buttons",
+      "list": "Menu"
     },
     "messageContent": "Isi Pesan",
     "messagePlaceholder": "Masukkan pesan Anda di sini...",
@@ -1161,7 +1169,30 @@
       "copyFailedRecipients": "Salin penerima yang gagal"
     },
     "uncertainLabel": "Hasil Tidak Pasti",
-    "sendUncertain": "Hasil tidak pasti. Periksa chat sebelum mengirim ulang."
+    "sendUncertain": "Hasil tidak pasti. Periksa chat sebelum mengirim ulang.",
+    "buttonsText": "Message text",
+    "buttonsTextPlaceholder": "How are you?",
+    "buttonsFooter": "Footer (optional)",
+    "buttonsFooterPlaceholder": "via OpenWA",
+    "buttonsList": "Buttons",
+    "buttonLabelPlaceholder": "Label {{index}}",
+    "buttonIdPlaceholder": "id",
+    "addButton": "Add button",
+    "buttonsHint": "Up to 3 buttons. The \"id\" comes back in the webhook when tapped.",
+    "listTitle": "Title (optional)",
+    "listTitlePlaceholder": "Support",
+    "listText": "Message text",
+    "listTextPlaceholder": "Pick an option below",
+    "listButtonText": "Button label",
+    "listButtonPlaceholder": "View options",
+    "listSections": "Sections and items",
+    "sectionTitlePlaceholder": "Section {{index}}",
+    "rowTitlePlaceholder": "Item title",
+    "rowDescriptionPlaceholder": "Description (optional)",
+    "addRow": "Add item",
+    "addSection": "Add section",
+    "removeSection": "Remove section",
+    "listHint": "Up to 10 sections, 10 items each. The \"id\" comes back in the webhook when picked."
   },
   "numberChecker": {
     "subtitle": "Periksa apakah nomor telepon memiliki akun WhatsApp aktif secara senyap, tanpa mengirim pesan",

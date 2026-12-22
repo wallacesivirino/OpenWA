@@ -11794,6 +11794,38 @@ describe('SessionService', () => {
         expect(sendText).not.toHaveBeenCalled();
       });
 
+      it.each([
+        ['lets a listed caller named by a lid ring through', '111@lid', false],
+        ['rejects a caller whose lid belongs to no listed number', '999@lid', true],
+      ])('%s', async (_name, from, rejected) => {
+        const getContactLid = jest.fn().mockResolvedValue('111@lid');
+        (mockEngine as unknown as { getContactLid: jest.Mock }).getContactLid = getContactLid;
+        const onCall = await startAndCaptureCallCallback({
+          autoRejectCalls: true,
+          autoRejectCallsAllowlist: ['628111'],
+        });
+
+        onCall(callEvent({ from }));
+        await flush();
+
+        expect(getContactLid).toHaveBeenCalledWith('628111');
+        expect(mockEngine.rejectCall).toHaveBeenCalledTimes(rejected ? 1 : 0);
+      });
+
+      it('rejects a lid caller when WhatsApp does not answer the lookup', async () => {
+        const getContactLid = jest.fn().mockRejectedValue(new Error('timed out'));
+        (mockEngine as unknown as { getContactLid: jest.Mock }).getContactLid = getContactLid;
+        const onCall = await startAndCaptureCallCallback({
+          autoRejectCalls: true,
+          autoRejectCallsAllowlist: ['628111'],
+        });
+
+        onCall(callEvent({ from: '111@lid' }));
+        await flush();
+
+        expect(mockEngine.rejectCall).toHaveBeenCalledWith('CALL1');
+      });
+
       it('sends nothing when the rejection itself failed', async () => {
         const onCall = await startAndCaptureCallCallback({ autoRejectCalls: true, autoRejectCallsMessage: MSG });
         mockEngine.rejectCall.mockRejectedValue(new Error('call already ended'));
