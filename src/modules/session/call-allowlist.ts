@@ -23,15 +23,15 @@ export function normalizeAllowlist(values: string[]): string[] {
  * Whether this caller is exempt from auto-reject.
  *
  * NOTE: a caller hidden behind a WhatsApp privacy id (`@lid`) carries no phone number, so its
- * digits can never match a listed number and it WILL be rejected. That is a limitation of the
- * identity WhatsApp hands us, not of the comparison.
+ * digits can never match a listed number here. SessionEngineLeafEvents asks WhatsApp for the lids of the
+ * listed numbers for such a caller.
  */
 export function isCallerAllowed(from: string, allowlist: unknown): boolean {
   if (!Array.isArray(allowlist) || allowlist.length === 0) return false;
   const raw = String(from);
   // A privacy id is an opaque identifier, NOT a phone number, so its digits carry no relation to
   // any listed number — and the suffix rule below would happily match one by coincidence, letting
-  // an unlisted caller through. Refused outright; the UI hint states this.
+  // an unlisted caller through. Refused outright.
   if (raw.includes('@lid')) return false;
   const caller = toDigits(raw);
   if (!caller) return false;

@@ -542,7 +542,7 @@
       "phoneNotificationsHint": "Ligado, a sessão conecta sem aparecer online e o celular deste número continua recebendo as notificações de mensagens. Desligado, a sessão aparece online e o WhatsApp silencia o celular enquanto ela estiver conectada. Vale na hora, sem reiniciar.",
       "autoRejectAllowlist": "Exceções (não rejeitar destes números)",
       "autoRejectAllowlistPlaceholder": "5527999291186\n+55 11 98888-7777",
-      "autoRejectAllowlistHint": "Um número por linha, em qualquer formato — só os dígitos são comparados. Deixe vazio para rejeitar todas. Quem liga com id de privacidade (@lid) não tem número e será rejeitado mesmo estando na lista.",
+      "autoRejectAllowlistHint": "Um número por linha, em qualquer formato — só os dígitos são comparados. Deixe vazio para rejeitar todas. Quem liga com id de privacidade (@lid) é consultado no WhatsApp e será rejeitado se ele não confirmar o número.",
       "autoRejectMessage": "Mensagem para quem tiver a chamada rejeitada",
       "autoRejectMessagePlaceholder": "Este número não aceita ligações pelo WhatsApp. Por favor, ligue normalmente.",
       "autoRejectMessageHint": "Enviada logo depois da recusa, no máximo uma vez a cada 10 minutos para o mesmo número. Deixe vazio para não enviar nada."

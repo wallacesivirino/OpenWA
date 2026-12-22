@@ -7,7 +7,7 @@ import { DEFAULT_MEDIA_MAX_BYTES, STATUS_TTL_MS, StatusStoreService } from '../s
 import { buildIncomingStatus } from '../status-store/incoming-status';
 import { GroupEvent, IWhatsAppEngine } from '../../engine/interfaces/whatsapp-engine.interface';
 import { type createLogger } from '../../common/services/logger.service';
-import { isCallerAllowed } from './call-allowlist';
+import { isCallerAllowed, toDigits } from './call-allowlist';
 import { normalizeRejectMessage, shouldReplyToRejectedCaller } from './call-reject-reply';
 
 // How many recent status-broadcast messages the connect-time seed pulls (each with its media).
@@ -201,7 +201,8 @@ export class SessionEngineLeafEvents {
     }
     // The allowlist is the exception to the blanket reject: a listed caller rings through. Checked
     // here rather than at the event so `call.received` still fires for every call either way.
-    if (isCallerAllowed(from, session.config.autoRejectCallsAllowlist)) {
+    const allowlist: unknown = session.config.autoRejectCallsAllowlist;
+    if (isCallerAllowed(from, allowlist) || (await this.isAllowedLid(engine, from, allowlist))) {
       this.logger.log('Incoming call allowed through by the auto-reject allowlist', {
         sessionId: id,
         callId,
@@ -227,6 +228,17 @@ export class SessionEngineLeafEvents {
       return;
     }
     await this.replyToRejectedCaller(id, engine, callId, from, session.config.autoRejectCallsMessage);
+  }
+
+  /**
+   * Whether an `@lid` caller is one of the listed numbers. The engine names a caller by phone only once
+   * WhatsApp has reported their number to the session, so WhatsApp is asked for the lid of each listed
+   * number instead. A lookup that fails counts as no match: the caller cannot be told from a stranger.
+   */
+  private async isAllowedLid(engine: IWhatsAppEngine, from: string, allowlist: unknown): Promise<boolean> {
+    if (!from.endsWith('@lid') || !Array.isArray(allowlist) || allowlist.length === 0) return false;
+    const lids = await Promise.allSettled(allowlist.map(entry => engine.getContactLid(toDigits(String(entry)))));
+    return lids.some(result => result.status === 'fulfilled' && result.value === from);
   }
 
   /**
