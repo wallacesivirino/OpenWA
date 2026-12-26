@@ -495,6 +495,65 @@ describe('BaileysMessageStoreService', () => {
     expect(await service.getMessage('s2', 'M2')).not.toBeNull();
   });
 
+  describe('clearSession of a session holding more rows than one statement removes', () => {
+    // 26/12/2026: one DELETE over the stored messages of an unlinked account held a 4 GB SQLite file's event loop for
+    // about a minute, and every other session dropped with 408 "Connection was lost" when it ended.
+    const seedRows = async (sessionId: string, count: number, firstAt: number): Promise<void> => {
+      const rows = Array.from({ length: count }, (_, i) => ({
+        sessionId,
+        waMessageId: `${sessionId}-M${i}`,
+        serializedMessage: '{}',
+        createdAt: new Date(firstAt + i),
+      }));
+      for (let i = 0; i < rows.length; i += 200) await repo.insert(rows.slice(i, i + 200));
+    };
+
+    it('deletes them in several statements and gives up the event loop between them', async () => {
+      await seedSession('s1');
+      await seedSession('s2');
+      await seedRows('s1', 1_200, 1_000);
+      await seedRows('s2', 3, 1_000);
+      let turns = 0;
+      let spinning = true;
+      const spin = (): void => {
+        turns++;
+        if (spinning) setImmediate(spin);
+      };
+      setImmediate(spin);
+      const turnsAtEachDelete: number[] = [];
+      const original = repo.delete.bind(repo);
+      jest.spyOn(repo, 'delete').mockImplementation((...args: Parameters<typeof repo.delete>) => {
+        turnsAtEachDelete.push(turns);
+        return original(...args);
+      });
+
+      try {
+        await service.clearSession('s1');
+      } finally {
+        spinning = false;
+        jest.restoreAllMocks();
+      }
+
+      expect(turnsAtEachDelete.length).toBeGreaterThanOrEqual(3);
+      for (let i = 1; i < turnsAtEachDelete.length; i++) {
+        expect(turnsAtEachDelete[i]).toBeGreaterThan(turnsAtEachDelete[i - 1]);
+      }
+      expect(await repo.count({ where: { sessionId: 's1' } })).toBe(0);
+      expect(await repo.count({ where: { sessionId: 's2' } })).toBe(3);
+    });
+
+    it('up to a time, leaves every row written after it', async () => {
+      await seedSession('s1');
+      await seedRows('s1', 1_200, 1_000);
+
+      await service.clearSession('s1', new Date(1_000 + 999));
+
+      expect(await repo.count({ where: { sessionId: 's1' } })).toBe(200);
+      expect(await service.getMessage('s1', 's1-M999')).toBeNull();
+      expect(await repo.findOneBy({ sessionId: 's1', waMessageId: 's1-M1000' })).not.toBeNull();
+    });
+  });
+
   it('clearSession up to a time leaves the rows written after it, for an unlink cleared once the database answers', async () => {
     await seedSession('s1');
     jest.useFakeTimers({ doNotFake: ['setImmediate', 'nextTick', 'queueMicrotask'], now: 1_786_000_000_000 });

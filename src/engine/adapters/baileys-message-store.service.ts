@@ -8,6 +8,7 @@ import { BaileysMessageStore } from '../types/baileys.types';
 import { createLogger } from '../../common/services/logger.service';
 import { KeyedMutationQueue } from '../../common/utils/keyed-mutation-queue';
 import { positiveIntFromEnv } from '../../common/utils/env-int';
+import { pruneInBatches } from '../../common/utils/batched-prune';
 
 /**
  * True when a write failed because the parent `sessions` row is absent (a foreign-key violation),
@@ -236,7 +237,17 @@ export class BaileysMessageStoreService implements BaileysMessageStore {
         .map(([, write]) => write.catch(() => undefined)),
     );
     this.writesSinceTrim.delete(sessionId);
-    await this.repo.delete(before ? { sessionId, createdAt: LessThanOrEqual(before) } : { sessionId });
+    // In batches that give up the event loop between statements (pruneInBatches): one statement over the up to
+    // BAILEYS_MESSAGE_STORE_LIMIT rows of an unlinked account read every page of their serialized messages on the event
+    // loop of a SQLite file, and held the process for about a minute (a 4 GB file, 26/12/2026): every other session
+    // missed its keep-alive and dropped with 408 "Connection was lost" the moment it ended. A batch that fails leaves
+    // the rest for the clear kept for later, which deletes what is still there.
+    await pruneInBatches({
+      repository: this.repo,
+      where: before ? { sessionId, createdAt: LessThanOrEqual(before) } : { sessionId },
+      order: { createdAt: 'ASC', id: 'ASC' },
+      payload: 'serializedMessage',
+    });
     // Compared by time: the clear kept for later hands over a Date of its own.
     if (!before || this.clearedUpTo.get(sessionId)?.getTime() === before.getTime()) this.clearedUpTo.delete(sessionId);
   }
