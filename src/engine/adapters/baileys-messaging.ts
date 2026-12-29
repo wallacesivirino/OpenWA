@@ -1925,6 +1925,7 @@ export class BaileysMessaging {
    * keeps the regular resolution.
    */
   private async interactiveJid(chatId: string): Promise<string> {
+    this.assertRecipientForm(chatId);
     const { kind } = parseWaId(chatId);
     if (kind === 'user') return this.host.toEngineJid(chatId);
     return this.toDeliverableJid(chatId);
